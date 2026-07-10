@@ -51,3 +51,68 @@ org-wide.
 This repo meets the [public-repo bar](https://github.com/selamy-labs/.github):
 LICENSE, CHANGELOG, reusable CI with a coverage floor, `src/` layout, and the
 org-wide community-health defaults. Keep them.
+
+### Organization `.gitignore` Blocks
+
+Use the relevant standard blocks below when creating or cleaning repositories.
+Extend them with repo-specific secret and generated-file patterns; do not
+remove local defense-in-depth ignores.
+
+```gitignore
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.venv/
+venv/
+
+# Rust/Bazel
+target/
+/bazel-*
+/.cache/
+
+# JS/TS
+node_modules/
+dist/
+build/
+.next/
+*.tsbuildinfo
+
+# Java
+*.class
+target/
+build/
+.gradle/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+*.p12
+credentials*.json
+*client_secret*.json
+```
+
+Keep lockfiles that make builds reproducible, including `MODULE.bazel.lock` and
+`.terraform.lock.hcl`. Helm chart archives are intentionally not standardized
+yet; decide whether `*.tgz` is committed or ignored in one org-wide follow-up.
