@@ -39,12 +39,13 @@ greet("world")  # "Hello, world!"
 
 ```bash
 ruff format . && ruff check .
+vulture src/ tests/ --min-confidence 80
 coverage run -m pytest && coverage report --fail-under=90
 ```
 
 CI runs the same steps via the shared reusable workflow
-(`selamy-labs/.github` → `python-ci.yml`), so the repo's check is defined once,
-org-wide.
+(`selamy-labs/.github` → `python-ci.yml` and `vulture-check.yml`), so the repo's
+checks are defined once, org-wide.
 
 ## Standards
 
